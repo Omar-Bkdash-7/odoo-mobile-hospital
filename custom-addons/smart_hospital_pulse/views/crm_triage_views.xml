@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_pulse" model="ir.ui.view">
+        <field name="name">crm.lead.form.pulse</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="IoT Triage">
+                    <field name="is_critical_iot_alert" invisible="1" />
+                    <field name="patient_heart_rate"
+                        string="Patient Heart Rate (BPM)"
+                        invisible="is_critical_iot_alert" />
+                    <field name="patient_heart_rate"
+                        string="Patient Heart Rate (BPM)"
+                        invisible="not is_critical_iot_alert"
+                        class="text-danger fw-bolder fs-4" />
+                </group>
+                <div class="alert alert-danger fw-bold mt-2" role="alert"
+                    invisible="not is_critical_iot_alert">
+                    <i class="fa fa-heartbeat me-2" /> CRITICAL VITALS DETECTED — Heart Rate Out of Safe Range!
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

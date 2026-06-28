@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_applicant_form_medical_license" model="ir.ui.view">
+        <field name="name">hr.applicant.form.medical.license</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_phone']" position="after">
+                <field name="medical_license_number" />
+                <field name="license_expiry_date" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
